@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - หมุนเลย! Spin Wheel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0a2e;
+            --card: #1a1145;
+            --accent: #7c5cfc;
+            --accent-light: #a78bfa;
+            --text: #e2dff0;
+            --text-muted: #9b95b5;
+            --border: #2d2460;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* Subtle background texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 0%, rgba(124,92,252,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(167,139,250,0.06) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 24px;
+            margin-bottom: 24px;
+        }
+
+        .app-badge .wheel-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #FF4757, #FFA502, #2ED573, #1E90FF, 
+                #FF6BCB, #00D2D3, #F368E0, #FF9F43, #FF4757
+            );
+            flex-shrink: 0;
+        }
+
+        .app-badge span {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .header .last-updated {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 16px;
+            background: rgba(124,92,252,0.12);
+            border: 1px solid rgba(124,92,252,0.25);
+            border-radius: 24px;
+            font-size: 13px;
+            color: var(--accent-light);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 36px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+            padding-left: 16px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .section p {
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 300;
+        }
+
+        .section strong {
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Info cards */
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .info-card.highlight {
+            border-color: rgba(124,92,252,0.4);
+            background: linear-gradient(135deg, rgba(124,92,252,0.08), rgba(167,139,250,0.04));
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-light);
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Data table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 16px;
+            background: var(--card);
+            color: var(--accent-light);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 300;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-green {
+            background: rgba(46,213,115,0.15);
+            color: #2ED573;
+            border: 1px solid rgba(46,213,115,0.3);
+        }
+
+        .badge-yellow {
+            background: rgba(255,165,2,0.15);
+            color: #FFA502;
+            border: 1px solid rgba(255,165,2,0.3);
+        }
+
+        /* Contact section */
+        .contact-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-box a {
+            color: var(--accent-light);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(167,139,250,0.3);
+            transition: border-color 0.2s;
+        }
+
+        .contact-box a:hover {
+            border-color: var(--accent-light);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Language toggle */
+        .lang-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .lang-btn {
+            padding: 8px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Noto Sans Thai', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .lang-btn:hover:not(.active) {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .lang-en { display: none; }
+        body.en .lang-th { display: none; }
+        body.en .lang-en { display: block; }
+
+        @media (max-width: 600px) {
+            .container { padding: 24px 16px 60px; }
+            .header h1 { font-size: 26px; }
+            .section h2 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="app-badge">
+                <div class="wheel-icon"></div>
+                <span>หมุนเลย! - Spin Wheel</span>
+            </div>
+            <h1 class="lang-th">นโยบายความเป็นส่วนตัว</h1>
+            <h1 class="lang-en">Privacy Policy</h1>
+            <p class="subtitle lang-th">ความเป็นส่วนตัวของคุณสำคัญกับเรา</p>
+            <p class="subtitle lang-en">Your privacy matters to us</p>
+            <div class="last-updated lang-th">อัปเดตล่าสุด: 17 กุมภาพันธ์ 2026</div>
+            <div class="last-updated lang-en">Last updated: February 17, 2026</div>
+        </div>
+
+        <!-- Language Toggle -->
+        <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('th')">🇹🇭 ภาษาไทย</button>
+            <button class="lang-btn" onclick="setLang('en')">🇬🇧 English</button>
+        </div>
+
+        <!-- THAI VERSION -->
+        <div class="lang-th">
+            <div class="section">
+                <h2>ภาพรวม</h2>
+                <p>แอป <strong>"หมุนเลย! - Spin Wheel"</strong> ("แอป") พัฒนาโดย Endlesszaa ("เรา") เราให้ความสำคัญกับความเป็นส่วนตัวของผู้ใช้ นโยบายนี้อธิบายว่าเราเก็บ ใช้ และปกป้องข้อมูลของคุณอย่างไร</p>
+            </div>
+
+            <div class="section">
+                <h2>ข้อมูลที่เราเก็บรวบรวม</h2>
+                
+                <div class="info-card highlight">
+                    <h3>🔒 หลักการสำคัญ</h3>
+                    <p>แอปของเราเก็บข้อมูลทั้งหมด <strong>ในเครื่องของคุณเท่านั้น (Local Storage)</strong> เราไม่มี Server และไม่ส่งข้อมูลส่วนตัวของคุณไปที่ไหน</p>
+                </div>
+
+                <table class="data-table">
+                    <tr>
+                        <th>ประเภทข้อมูล</th>
+                        <th>รายละเอียด</th>
+                        <th>การเก็บ</th>
+                    </tr>
+                    <tr>
+                        <td>วงล้อที่สร้าง</td>
+                        <td>ชื่อวงล้อ, ตัวเลือก, การตั้งค่า</td>
+                        <td><span class="badge badge-green">ในเครื่อง</span></td>
+                    </tr>
+                    <tr>
+                        <td>ประวัติการหมุน</td>
+                        <td>ผลลัพธ์การหมุนที่ผ่านมา</td>
+                        <td><span class="badge badge-green">ในเครื่อง</span></td>
+                    </tr>
+                    <tr>
+                        <td>การตั้งค่าแอป</td>
+                        <td>ธีมสี, เสียง, ภาษา</td>
+                        <td><span class="badge badge-green">ในเครื่อง</span></td>
+                    </tr>
+                    <tr>
+                        <td>ข้อมูลโฆษณา</td>
+                        <td>Advertising ID (โดย Google AdMob)</td>
+                        <td><span class="badge badge-yellow">บุคคลที่สาม</span></td>
+                    </tr>
+                    <tr>
+                        <td>ข้อมูลการซื้อ</td>
+                        <td>สถานะ Pro (โดย Google Play)</td>
+                        <td><span class="badge badge-yellow">บุคคลที่สาม</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>บริการจากบุคคลที่สาม</h2>
+                <p>แอปใช้บริการจากบุคคลที่สามต่อไปนี้ ซึ่งอาจเก็บข้อมูลตามนโยบายของตนเอง:</p>
+                
+                <div class="info-card">
+                    <h3>Google AdMob (โฆษณา)</h3>
+                    <p>ใช้แสดงโฆษณาในแอป โดย Google อาจเก็บข้อมูลเช่น Advertising ID, ข้อมูลอุปกรณ์ และพฤติกรรมการใช้งาน เพื่อแสดงโฆษณาที่เกี่ยวข้อง</p>
+                    <p>ดูเพิ่มเติม: <a href="https://policies.google.com/privacy" style="color: var(--accent-light);">Google Privacy Policy</a></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Google Play Billing (การซื้อในแอป)</h3>
+                    <p>ใช้สำหรับการซื้อเวอร์ชัน Pro การชำระเงินทั้งหมดดำเนินการผ่าน Google Play เราไม่เก็บข้อมูลบัตรเครดิตหรือข้อมูลทางการเงินใดๆ</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>สิ่งที่เราไม่เก็บ</h2>
+                <p>เราขอยืนยันว่าแอปนี้ <strong>ไม่เก็บ</strong> ข้อมูลดังต่อไปนี้: ชื่อ-นามสกุล, อีเมล, เบอร์โทรศัพท์, ตำแหน่งที่ตั้ง (GPS), รูปภาพหรือไฟล์ส่วนตัว, รายชื่อผู้ติดต่อ และข้อมูลทางการเงิน</p>
+            </div>
+
+            <div class="section">
+                <h2>ความปลอดภัยของข้อมูล</h2>
+                <p>เนื่องจากข้อมูลทั้งหมดเก็บในเครื่องของคุณ ข้อมูลจะถูกลบเมื่อคุณลบแอปหรือล้างข้อมูลแอป เราไม่สามารถเข้าถึงหรือกู้คืนข้อมูลเหล่านี้ได้</p>
+            </div>
+
+            <div class="section">
+                <h2>เด็กและเยาวชน</h2>
+                <p>แอปนี้ไม่ได้ออกแบบมาสำหรับเด็กอายุต่ำกว่า 13 ปี เราไม่ได้ตั้งใจเก็บข้อมูลส่วนบุคคลจากเด็ก หากคุณเป็นผู้ปกครองและพบว่าบุตรหลานของคุณได้ให้ข้อมูลส่วนบุคคลแก่เรา กรุณาติดต่อเราเพื่อดำเนินการลบข้อมูล</p>
+            </div>
+
+            <div class="section">
+                <h2>การเปลี่ยนแปลงนโยบาย</h2>
+                <p>เราอาจปรับปรุงนโยบายนี้เป็นครั้งคราว การเปลี่ยนแปลงจะมีผลทันทีเมื่อเผยแพร่บนหน้านี้ เราแนะนำให้ตรวจสอบนโยบายนี้เป็นระยะ</p>
+            </div>
+
+            <div class="section">
+                <h2>สิทธิ์ของคุณ</h2>
+                <p>คุณสามารถลบข้อมูลทั้งหมดได้ตลอดเวลาโดยการล้างข้อมูลแอปในการตั้งค่าอุปกรณ์ หรือถอนการติดตั้งแอป นอกจากนี้คุณสามารถปิดการแสดงโฆษณาเฉพาะบุคคลได้ในการตั้งค่า Google ของคุณ</p>
+            </div>
+
+            <div class="contact-box">
+                <h2 style="margin-bottom: 12px; font-size: 18px;">📬 ติดต่อเรา</h2>
+                <p style="font-size: 15px; font-weight: 300;">หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว สามารถติดต่อได้ที่</p>
+                <p style="font-size: 16px; margin-top: 8px;"><a href="mailto:sakesonp.dev@gmail.com">sakesonp.dev@gmail.com</a></p>
+            </div>
+        </div>
+
+        <!-- ENGLISH VERSION -->
+        <div class="lang-en">
+            <div class="section">
+                <h2>Overview</h2>
+                <p>The app <strong>"หมุนเลย! - Spin Wheel"</strong> ("App") is developed by Endlesszaa ("we", "us"). We value your privacy. This policy explains how we collect, use, and protect your information.</p>
+            </div>
+
+            <div class="section">
+                <h2>Information We Collect</h2>
+
+                <div class="info-card highlight">
+                    <h3>🔒 Key Principle</h3>
+                    <p>Our app stores all data <strong>locally on your device only (Local Storage)</strong>. We do not have servers and do not transmit your personal data anywhere.</p>
+                </div>
+
+                <table class="data-table">
+                    <tr>
+                        <th>Data Type</th>
+                        <th>Details</th>
+                        <th>Storage</th>
+                    </tr>
+                    <tr>
+                        <td>Created Wheels</td>
+                        <td>Wheel names, options, settings</td>
+                        <td><span class="badge badge-green">On Device</span></td>
+                    </tr>
+                    <tr>
+                        <td>Spin History</td>
+                        <td>Previous spin results</td>
+                        <td><span class="badge badge-green">On Device</span></td>
+                    </tr>
+                    <tr>
+                        <td>App Settings</td>
+                        <td>Theme color, sound, language</td>
+                        <td><span class="badge badge-green">On Device</span></td>
+                    </tr>
+                    <tr>
+                        <td>Advertising Data</td>
+                        <td>Advertising ID (by Google AdMob)</td>
+                        <td><span class="badge badge-yellow">Third Party</span></td>
+                    </tr>
+                    <tr>
+                        <td>Purchase Data</td>
+                        <td>Pro status (by Google Play)</td>
+                        <td><span class="badge badge-yellow">Third Party</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Third-Party Services</h2>
+                <p>The app uses the following third-party services, which may collect data according to their own policies:</p>
+
+                <div class="info-card">
+                    <h3>Google AdMob (Advertising)</h3>
+                    <p>Used to display ads in the app. Google may collect data such as Advertising ID, device information, and usage behavior to show relevant ads.</p>
+                    <p>See: <a href="https://policies.google.com/privacy" style="color: var(--accent-light);">Google Privacy Policy</a></p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Google Play Billing (In-App Purchases)</h3>
+                    <p>Used for Pro version purchases. All payments are processed through Google Play. We do not collect any credit card or financial information.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Information We Do NOT Collect</h2>
+                <p>We confirm that this app <strong>does not collect</strong> the following: real names, email addresses, phone numbers, location data (GPS), photos or personal files, contacts, or financial information.</p>
+            </div>
+
+            <div class="section">
+                <h2>Data Security</h2>
+                <p>Since all data is stored locally on your device, it will be deleted when you uninstall the app or clear app data. We cannot access or recover this data.</p>
+            </div>
+
+            <div class="section">
+                <h2>Children's Privacy</h2>
+                <p>This app is not designed for children under the age of 13. We do not intentionally collect personal information from children. If you are a parent and discover that your child has provided personal information to us, please contact us to have it removed.</p>
+            </div>
+
+            <div class="section">
+                <h2>Changes to This Policy</h2>
+                <p>We may update this policy from time to time. Changes take effect immediately upon publication on this page. We recommend reviewing this policy periodically.</p>
+            </div>
+
+            <div class="section">
+                <h2>Your Rights</h2>
+                <p>You can delete all data at any time by clearing app data in your device settings or uninstalling the app. You can also disable personalized advertising in your Google settings.</p>
+            </div>
+
+            <div class="contact-box">
+                <h2 style="margin-bottom: 12px; font-size: 18px;">📬 Contact Us</h2>
+                <p style="font-size: 15px; font-weight: 300;">If you have questions about this privacy policy, contact us at</p>
+                <p style="font-size: 16px; margin-top: 8px;"><a href="mailto:sakesonp.dev@gmail.com">sakesonp.dev@gmail.com</a></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Endlesszaa — หมุนเลย! Spin Wheel</p>
+        </div>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.body.className = lang === 'en' ? 'en' : '';
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
